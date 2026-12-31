@@ -6,10 +6,15 @@
   "description": "SHA-256/224 cryptographic hash engine with 512-bit block processing, 64-round computation, Winternitz post-quantum signature support (variable W parameter), and zeroize capability. AHB-Lite slave interface. Extracted from CHIPS Alliance Caliptra Root of Trust.",
   "license": "Apache-2.0",
   "maturity": "production",
-  "target": ["asic", "fpga"],
-  "design_type": ["digital"],
+  "target": [
+    "asic",
+    "fpga"
+  ],
+  "design_type": [
+    "digital"
+  ],
   "created": "2026-03-27T20:52:56Z",
-  "updated": "2026-03-27T20:52:56Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -19,25 +24,78 @@
     "containsEncryptedPayload": false,
     "indexing": true
   },
-  "maintainers": [{"name": "Vyges", "email": "team@vyges.com", "url": "https://vyges.com", "github": "vyges"}],
+  "maintainers": [
+    {
+      "name": "Vyges",
+      "email": "team@vyges.com",
+      "url": "https://vyges.com",
+      "github": "vyges"
+    }
+  ],
   "interfaces": [
-    {"type": "bus", "direction": "slave", "protocol": "AHB-Lite", "port": "ahb", "width": 32, "description": "AHB-Lite slave interface via sha256_ctrl wrapper. 32-bit address and data."},
-    {"type": "interrupt", "direction": "output", "port": "error_intr", "description": "Error interrupt output."},
-    {"type": "interrupt", "direction": "output", "port": "notif_intr", "description": "Completion notification interrupt."},
-    {"type": "clock", "direction": "input", "port": "clk", "description": "System clock."},
-    {"type": "reset", "direction": "input", "port": "reset_n", "polarity": "active_low", "description": "Asynchronous active-low reset."},
-    {"type": "control", "direction": "input", "port": "cptra_pwrgood", "description": "Caliptra power good signal."}
+    {
+      "type": "bus",
+      "direction": "slave",
+      "protocol": "AHB-Lite",
+      "port": "ahb",
+      "width": 32,
+      "description": "AHB-Lite slave interface via sha256_ctrl wrapper. 32-bit address and data."
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "port": "error_intr",
+      "description": "Error interrupt output."
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "port": "notif_intr",
+      "description": "Completion notification interrupt."
+    },
+    {
+      "type": "clock",
+      "direction": "input",
+      "port": "clk",
+      "description": "System clock."
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "reset_n",
+      "polarity": "active_low",
+      "description": "Asynchronous active-low reset."
+    },
+    {
+      "type": "control",
+      "direction": "input",
+      "port": "cptra_pwrgood",
+      "description": "Caliptra power good signal."
+    }
   ],
   "parameters": [
-    {"name": "ADDR_WIDTH", "type": "int", "default": 32, "description": "Address bus width."},
-    {"name": "DATA_WIDTH", "type": "int", "default": 32, "description": "Data bus width."}
+    {
+      "name": "ADDR_WIDTH",
+      "type": "int",
+      "default": 32,
+      "description": "Address bus width."
+    },
+    {
+      "name": "DATA_WIDTH",
+      "type": "int",
+      "default": 32,
+      "description": "Data bus width."
+    }
   ],
   "performance": {
     "block_size": 512,
     "digest_size": 256,
     "rounds": 64,
     "data_width": 32,
-    "hash_modes": ["SHA-256", "SHA-224"]
+    "hash_modes": [
+      "SHA-256",
+      "SHA-224"
+    ]
   },
   "architecture": {
     "type": "peripheral",
@@ -52,21 +110,59 @@
       "AHB-Lite slave wrapper (sha256_ctrl)"
     ]
   },
-  "asic": {"flavor": "digital", "technology": ["sky130A", "GF22", "TSMC"]},
-  "fpga": {"toolchain": ["Vivado", "Quartus"], "devices": ["Artix-7", "Ultrascale+"]},
+  "asic": {
+    "flavor": "digital",
+    "technology": [
+      "sky130A",
+      "GF22",
+      "TSMC"
+    ]
+  },
+  "fpga": {
+    "toolchain": [
+      "Vivado",
+      "Quartus"
+    ],
+    "devices": [
+      "Artix-7",
+      "Ultrascale+"
+    ]
+  },
   "dependencies": [
-    {"name": "caliptra-libs", "type": "library", "description": "AHB slave interface (ahb_slv_sif), clock gating, synchronizers"}
+    {
+      "name": "caliptra-libs",
+      "type": "library",
+      "description": "AHB slave interface (ahb_slv_sif), clock gating, synchronizers"
+    }
   ],
   "test": {
-    "testbenches": ["systemverilog", "formal"],
+    "testbenches": [
+      "systemverilog",
+      "formal"
+    ],
     "status": "upstream_passing",
-    "simulators": ["vcs", "verilator"],
+    "simulators": [
+      "vcs",
+      "verilator"
+    ],
     "coverage": "functional",
     "formal_verification": "100% coverage (LUBIS EDA)",
     "test_cases": [
-      {"name": "sha256_ctrl_tb", "description": "AHB-Lite interface testbench with register mapping", "status": "passing"},
-      {"name": "sha256_random_test", "description": "SystemVerilog randomized tests", "status": "passing"},
-      {"name": "sha256_formal", "description": "Formal verification: reset, state transitions, mode initialization. 100% coverage.", "status": "passing"}
+      {
+        "name": "sha256_ctrl_tb",
+        "description": "AHB-Lite interface testbench with register mapping",
+        "status": "passing"
+      },
+      {
+        "name": "sha256_random_test",
+        "description": "SystemVerilog randomized tests",
+        "status": "passing"
+      },
+      {
+        "name": "sha256_formal",
+        "description": "Formal verification: reset, state transitions, mode initialization. 100% coverage.",
+        "status": "passing"
+      }
     ]
   },
   "documentation": {
@@ -88,8 +184,21 @@
   },
   "categories": {
     "primary": "security",
-    "secondary": ["crypto", "hash"],
-    "tags": ["sha256", "sha224", "caliptra", "root-of-trust", "hash", "winternitz", "post-quantum", "ahb", "chips-alliance"]
+    "secondary": [
+      "crypto",
+      "hash"
+    ],
+    "tags": [
+      "sha256",
+      "sha224",
+      "caliptra",
+      "root-of-trust",
+      "hash",
+      "winternitz",
+      "post-quantum",
+      "ahb",
+      "chips-alliance"
+    ]
   },
   "trust": {
     "verification_level": "silicon_proven",
@@ -100,7 +209,14 @@
     "last_activity": "2026-03-27"
   },
   "meta": {
-    "template": {"generator": "manual (gold-standard pass 2026-03-27)", "template_version": "1.0.0", "generated_at": "2026-03-27T20:52:56Z"},
-    "schema": {"version": "1.0.0"}
-  }
+    "template": {
+      "generator": "manual (gold-standard pass 2026-03-27)",
+      "template_version": "1.0.0",
+      "generated_at": "2026-03-27T20:52:56Z"
+    },
+    "schema": {
+      "version": "1.0.0"
+    }
+  },
+  "top_module": "sha256_ctrl"
 }
